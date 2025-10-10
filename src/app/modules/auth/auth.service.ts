@@ -1,7 +1,6 @@
 import bcrypt from 'bcrypt';
 import { prisma } from '../../shared/prisma';
 import { UserStatus } from '@prisma/client';
-import jwt from 'jsonwebtoken'
 import { jwtHelper } from '../../helper/jwtHelper';
 
 

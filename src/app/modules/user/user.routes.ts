@@ -1,16 +1,24 @@
 import express, { NextFunction, Request, Response } from 'express'
-import { UserController } from './user.controller'
-import { fileUploader } from '../../helper/fileUploder'
-import { UserValidation } from './user.validation'
-const router = express.Router()
+import { UserController } from './user.controller';
+import { fileUploader } from '../../helper/fileUploder';
+import { UserValidation } from './user.validation';
 
-router.post("/create-patient",
+
+const router = express.Router();
+
+router.post(
+    "/create-patient",
     fileUploader.upload.single('file'),
     (req: Request, res: Response, next: NextFunction) => {
-        UserValidation.createPatientValidationSchema.parse(JSON.parse(req.body.data))
+        //console.log("before", req.body)
+        req.body = UserValidation.createPatientValidationSchema.parse(JSON.parse(req.body.data))
+        //console.log("after", req.body)
         return UserController.createPatient(req, res, next)
-    },
+    }
+
 )
 
-export const userRoutes = router
+// create doctor
+// create admin
 
+export const userRoutes = router;

@@ -1,36 +1,19 @@
 import { Request, Response } from "express";
 import catchAsync from "../../shared/catchAsync";
 import sendResponse from "../../shared/sendResponse";
-import { AuthService } from "../auth/auth.service";
+import { UserService } from "../user/user.services";
 
-
-const login = catchAsync(async (req: Request, res: Response) => {
-    const result = await AuthService.login(req.body)
-    const { accessToken, refreshToken, needPasswordChanges } = result;
-
-    res.cookie("accessToken", accessToken, {
-        secure: true,
-        httpOnly: true,
-        sameSite: "none",
-        maxAge: 1000 * 60 * 60
-    })
-    res.cookie("refreshToken", refreshToken, {
-        secure: true,
-        httpOnly: true,
-        sameSite: "none",
-        maxAge: 1000 * 60 * 60 * 24 * 90
-    })
-
+const createPatient = catchAsync(async (req: Request, res: Response) => {
+    
+    const result = await UserService.createPatient(req)
     sendResponse(res, {
         statusCode: 201,
         success: true,
-        message: "User loggedin successfully!",
-        data: {
-            needPasswordChanges
-        }
+        message: "Patient created successfully!",
+        data: result
     })
 })
 
-export const AuthController = {
-    login
+export const UserController = {
+    createPatient
 }
