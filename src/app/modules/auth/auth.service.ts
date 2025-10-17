@@ -1,7 +1,9 @@
+import  httpStatus  from 'http-status';
 import bcrypt from 'bcrypt';
 import { prisma } from '../../shared/prisma';
 import { UserStatus } from '@prisma/client';
 import { jwtHelper } from '../../helper/jwtHelper';
+import ApiError from '../../errors/ApiError';
 
 
 const login = async (payload: { email: string, password: string }) => {
@@ -14,7 +16,7 @@ const login = async (payload: { email: string, password: string }) => {
 
     const isCorrectPassword = await bcrypt.compare(payload.password, user.password);
     if (!isCorrectPassword) {
-        throw new Error("Password is incorrect")
+        throw new ApiError(httpStatus.BAD_REQUEST, "Password is incorrect")
     }
 
 
