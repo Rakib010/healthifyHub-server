@@ -6,7 +6,8 @@ import config from './config';
 import router from './app/routes';
 import cookieParser from 'cookie-parser'
 import { PaymentController } from './app/modules/payment/payment.controller';
-
+import cron from 'node-cron';
+import { AppointmentService } from './app/modules/appointment/appointment.service';
 
 const app: Application = express();
 
@@ -26,9 +27,21 @@ app.use(express.json());
 app.use(cookieParser())
 app.use(express.urlencoded({ extended: true }));
 
+//Node Cron
+cron.schedule('* * * * *', () => {
+    try {
+        console.log("Node cron called at ", new Date())
+        AppointmentService.cancelUnpaidAppointments();
+    } catch (err) {
+        console.error(err);
+    }
+});
+
+
+// all route
 app.use("/api/v1", router)
 
-
+// listener
 app.get('/', (req: Request, res: Response) => {
     res.send({
         message: "Server is running..",
